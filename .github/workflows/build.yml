@@ -1,0 +1,20 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: dotnet build -c Release
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: vision_server
+          path: bin\Release\net48\vision_server.exe
